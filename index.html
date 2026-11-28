@@ -7,22 +7,51 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 main{max-width:1100px;margin:auto;padding:16px}h1{font-size:22px;margin:4px 0 2px}.sub{color:var(--mu);margin:0 0 14px;font-size:13px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}input,select{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--tx)}
-input{flex:1 1 220px;min-width:0}.chip{padding:6px 12px;border:1px solid var(--ln);border-radius:99px;background:var(--pn);color:var(--tx);cursor:pointer;font:inherit}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--tx)}
+input{flex:1 1 220px;min-width:0;width:100%}
+.chip{padding:6px 12px;border:1px solid var(--ln);border-radius:99px;background:var(--pn);color:var(--tx);cursor:pointer;font:inherit;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}.chip:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}
+.filters select{width:100%;min-width:0;text-overflow:ellipsis}
+.tierbar .lbl{color:var(--mu);font-size:13px}
 .t0{color:var(--t0)}.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:10px 0}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:10px 0;line-height:1.7}
 .odds{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:8px 0}.odds i{display:block}
-.mobs{color:var(--mu);font-size:13px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:820px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-size:13px;color:var(--mu);font-weight:600}
-td small{color:var(--mu)}.mp{display:inline-block;margin:0 10px 2px 0;white-space:nowrap;font-size:13px}.n{font-variant-numeric:tabular-nums}.fl{font-size:13px;line-height:1.45;white-space:nowrap}.fl small{color:var(--mu);margin-left:4px}.st small{display:block}.sc b{font-weight:600}
-.note{font-size:12.5px;color:var(--mu);margin-top:14px}button.more{margin:12px 0;width:100%}
+.mobs{color:var(--mu);font-size:13px;margin-top:4px}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:var(--pn);margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--mu);font-weight:600;white-space:nowrap}
+th:nth-child(1){width:15%}th:nth-child(2){width:13%}th:nth-child(3){width:11%}th:nth-child(4){width:27%}
+td small{color:var(--mu)}
+.mp{display:inline-block;margin:0 12px 2px 0;white-space:nowrap;font-size:13px}.n{font-variant-numeric:tabular-nums}
+.st>small{display:block;margin-bottom:2px}
+.fl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:13px;line-height:1.6}
+.fl .tg{flex:0 0 1.5em;font-weight:700}.fl small{color:var(--mu)}
+.sc b{font-weight:600}
+.note{font-size:12.5px;color:var(--mu);margin-top:14px;line-height:1.7}button.more{margin:12px 0;width:100%}
+@media(max-width:720px){
+ main{padding:12px}
+ .tw{border:0;background:none;overflow:visible;margin-top:0}
+ table,tbody{display:block;min-width:0;width:100%}
+ thead{display:none}
+ tr{display:block;background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:10px 0}
+ td{display:block;border:0;padding:6px 0;width:auto}
+ td:empty{display:none}
+ td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mu);font-weight:600;margin-bottom:2px}
+ td.nm{font-size:16px;padding-top:0}td.nm::before{display:none}
+ td+td{border-top:1px dashed var(--ln)}
+ td[colspan]{text-align:center;color:var(--mu)}
+}
 </style></head><body><main>
 <h1>拓荒之地 物品與掉落查詢</h1>
 <p class="sub">裝備、卷軸、對局內道具；標示會出現的地圖、品階與機率（依封測資料包與遊戲程式內的掉落設定計算）</p>
 <div class="bar"><input id="q" type="search" placeholder="搜尋名稱，例如：斗篷、攻擊卷軸、藥水" aria-label="搜尋"></div>
 <div class="bar" id="types"></div>
-<div class="bar"><select id="map" aria-label="地圖"></select><select id="wt" aria-label="武器種類"></select><select id="slot" aria-label="部位"></select><span id="tiers" class="bar" style="margin:0"></span><select id="diff" aria-label="難度"></select><select id="sort" aria-label="排序"><option value="p">機率高→低</option><option value="lv">等級高→低</option><option value="n">名稱</option></select></div>
+<div class="filters"><select id="map" aria-label="地圖"></select><select id="wt" aria-label="武器種類"></select><select id="slot" aria-label="部位"></select><select id="diff" aria-label="難度"></select><select id="sort" aria-label="排序"><option value="p">機率高→低</option><option value="lv">等級高→低</option><option value="n">名稱</option></select></div>
+<div class="bar tierbar"><span class="lbl">品階</span><span id="tiers" class="bar" style="margin:0"></span></div>
 <div id="info"></div><div class="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div><button class="chip more" id="more" hidden>顯示更多</button>
 <p class="note" id="note"></p></main>
 <script>
@@ -41,8 +70,8 @@ const SCALE=['incPAD','incMAD','incPDD','incMDD','incSTR','incDEX','incINT','inc
 function tierRange(r,g){const [a,b]=D.rules.range[g];const o=Object.assign({},r.st);if(r.slot==='Shoes'&&D.rules.shoe[g])o.incSpeed=(o.incSpeed||0)+D.rules.shoe[g];
  return Object.entries(o).map(([k,v])=>{if(!SCALE.includes(k)||!(v>0))return `${sn(k)} ${v}`;let lo=Math.round(v*a),hi=Math.round(v*b);if(g>0){lo=Math.max(lo,v+1);hi=Math.max(hi,v+1)}return lo===hi?`${sn(k)} ${lo}`:`${sn(k)} ${lo}～${hi}`}).join('　')}
 function equipStats(r){const g0=S.tier>=0?[S.tier]:[0,1,2,3,4];
- let h=`<small>基礎：${Object.entries(r.st).map(([k,v])=>`${sn(k)} ${v}`).join('　')}</small>`;
- h+=g0.map(g=>`<div class=\"fl\"><b class=\"t${g}\">${TN[g]}</b> ${tierRange(r,g)}<small>（×${D.rules.range[g][0]}～${D.rules.range[g][1]}）</small></div>`).join('');
+ const has=Object.keys(r.st).length>0;let h=has?`<small>基礎：${Object.entries(r.st).map(([k,v])=>`${sn(k)} ${v}`).join('　')}</small>`:`<small>無數值加成</small>`;
+ if(has)h+=g0.map(g=>`<div class="fl"><b class="tg t${g}">${TN[g]}</b><span>${tierRange(r,g)}</span><small>（×${D.rules.range[g][0]}～${D.rules.range[g][1]}）</small></div>`).join('');
  if(r.slot==='Shoes')h+=`<small>鞋子移速另加：${D.rules.shoe.map((v,i)=>v?`${TN[i]}+${v}`:'').filter(Boolean).join('／')}</small>`;
  return h}
 const DF=D.rules.difficulty;
@@ -69,12 +98,12 @@ function render(){const q=$('#q').value.trim().toLowerCase(),mi=S.map===''?-1:+S
  $('#tb').innerHTML=L.slice(0,S.lim).map(r=>{let lvc='',mp='';
   if(r.k==='e'){lvc=`Lv.${r.lv}<br><small>品階掉落時抽選</small>`;}
   let sv='';if(r.k==='e')sv=equipStats(r);
-  if(r.k==='s'){lvc=`<b class="t${r.g}">${TN[r.g]}階</b>`;sv=`<span class="sc"><b>${fixedTxt(r.inc)}</b></span><br><small>成功率 ${r.succ}%・失敗不加成</small>`}
+  if(r.k==='s'){lvc=`<b class="t${r.g}">${TN[r.g]}階</b>`;sv=`<span class="sc"><b>${fixedTxt(r.inc)}</b></span><small>成功率 ${r.succ}%・失敗不加成</small>`}
   if(r.k==='i')sv=`<small>${r.eff}</small>`;
   if(r.k==='i')mp=`<small>${r.src}</small><br>${r.eff}${r.d?'<br><small>'+r.d+'</small>':''}`;
   else if(mi>=0)mp=fm(prob(r,mi))+(r.k==='s'?'<br><small>每殺菁英怪</small>':'<br><small>每殺任一怪</small>');
   else mp=D.maps.map((x,i)=>prob(r,i)?`<span class="mp">${x.n} <b class="n">${pct(prob(r,i))}</b></span>`:'').join('')+(r.k==='s'?'<br><small>每殺菁英怪的機率</small>':'<br><small>每殺任一怪的機率</small>');
-  return `<tr><td><b>${r.n}</b>${r.sub2?`<br><small>${r.sub2}</small>`:''}</td><td>${r.sub}</td><td class="n">${lvc}</td><td class="st">${sv}</td><td>${mp}</td></tr>`}).join('')||'<tr><td colspan=5>沒有符合的物品</td></tr>';
+  return `<tr><td class="nm"><b>${r.n}</b>${r.sub2?`<br><small>${r.sub2}</small>`:''}</td><td data-l="${hd[1]}">${r.sub}</td><td class="n" data-l="${hd[2]}">${lvc}</td><td class="st" data-l="${hd[3]}">${sv}</td><td data-l="${hd[4]}">${mp}</td></tr>`}).join('')||'<tr><td colspan=5>沒有符合的物品</td></tr>';
  $('#more').hidden=L.length<=S.lim;$('#more').textContent=`顯示更多（共 ${L.length} 筆）`}
 $('#types').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.t=b.dataset.t;S.lim=80;document.querySelectorAll('#types .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()};
 $('#tiers').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g;S.tier=S.tier===g?-1:g;S.lim=80;document.querySelectorAll('#tiers .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.g===S.tier));render()};
