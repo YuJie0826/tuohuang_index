@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#18131e"><meta name="description" content="拓荒之地非官方遊戲圖鑑：裝備、怪物、技能、詞綴與原始圖示。"><title>拓荒之地｜冒險者圖鑑 V4.2</title><link rel="stylesheet" href="./style.css"></head><body>
+<div class="app">
+ <aside class="side" id="sidebar" aria-label="圖鑑導覽">
+  <button class="brand" id="brand" aria-label="返回總覽"><span class="brand-mark" aria-hidden="true">✦</span><span><b>拓荒之地</b><small>冒險者圖鑑 · V4.2</small></span></button>
+  <nav id="nav"></nav><div class="sidefoot">非官方資料誌 · 2026.12.05<br>本機收藏，不連線遊戲<br><a href="https://tuohuang.app/game/" target="_blank" rel="noopener noreferrer">前往遊戲 ↗</a></div>
+ </aside>
+ <div class="overlay" id="overlay" hidden></div>
+ <div class="shell">
+  <header class="topbar">
+   <button class="mobilemenu" id="menu" aria-label="開啟分類導覽" aria-expanded="false">☰</button>
+   <form class="search-global" id="globalForm"><span class="search-icon" aria-hidden="true">⌕</span><input id="globalQ" aria-label="全站搜尋" type="search" placeholder="全站搜尋裝備、怪物、技能…" autocomplete="off"><button type="submit">搜尋</button></form>
+   <div class="top-actions"><button class="ghost" id="favTop" aria-label="收藏清單">♡ <span class="label-text">收藏</span> <span id="favN">0</span></button><button class="ghost" id="compareTop" aria-label="比較裝備">▤ <span class="label-text">比較</span> <span id="compareN">0</span></button></div>
+  </header>
+  <main class="main">
+   <div id="loading" class="panel"><h2>正在載入圖鑑資料</h2><p class="muted">準備原始圖示與資料索引…</p></div>
+   <div id="home" hidden>
+    <div class="hero"><div class="hero-text"><div class="eyebrow">ADVENTURER'S CODEX · 04.2</div><h1>從第一件裝備，<br>到最後一座神殿。</h1><p>收錄同一批公開客戶端的裝備、掉落公式、卷軸、怪物與天賦。沿著真正的遊戲圖示，找到下一個拓荒目標。</p><div class="hero-buttons"><button class="action" id="startGear">瀏覽裝備圖鑑</button><button id="startMaps">查看關卡</button></div></div><div class="hero-art" id="heroArt"><div class="hero-credit">巨大的樹木 · 原始地圖預覽</div></div></div>
+    <div class="metrics" id="metrics"></div>
+    <section class="section"><div class="sectionhead"><div><h2>圖鑑分類</h2><p>按用途查找，原始素材與實際掉落池分開。</p></div></div><div class="quickgrid" id="quick"></div></section>
+    <section class="section"><div class="sectionhead"><div><h2>掉落速覽</h2><p>客戶端基礎設定，不是每件道具的最終掉率。</p></div><button id="allRules">完整機制</button></div><div class="panel"><div class="rules-home" id="rulesHome"></div><div class="qualitystrip" id="homeQuality"></div><div class="note">單件裝備的理論掉率依關卡、職系及難度而不同。裝備圖鑑可切換條件，並列出所有可抽到該件裝備的開放關卡。</div></div></section>
+    <section class="section"><div class="sectionhead"><div><h2>開放關卡</h2><p>以客戶端 openFields 清單為準；保留原版地圖影像。</p></div><button id="allMaps">全部地圖</button></div><div class="mapgrid" id="homeMaps"></div></section>
+    <section class="section"><div class="sectionhead"><h2>資料版本與來源</h2></div><div class="panel" id="sourceHome"></div></section>
+   </div>
+   <div id="library" hidden>
+    <div class="crumb" id="crumb"></div>
+    <div class="pagehead"><div><div class="eyebrow" id="pageKicker"></div><h1 id="heading"></h1><p id="subheading"></p></div><button id="backHome" class="ghost">返回總覽</button></div>
+    <div class="subtabs" id="subtabs"></div>
+    <details class="panel context-panel" id="contextPanel" open><summary>打怪與 BOSS 寶箱試算 <span class="context-summary" id="contextSummary"></span></summary>
+     <div class="fields"><label class="field">關卡<select id="map"></select></label><label class="field">角色職系<select id="line"></select></label><label class="field">難度<select id="diff"></select></label><label class="field">其他掉寶倍率（×）<input id="bonus" type="number" min="0" max="1000" step="0.1" value="1"></label><label class="field">目標品質<select id="quality"><option value="-1">不限品質</option><option value="0">綠階</option><option value="1">藍階</option><option value="2">紫階</option><option value="3">金階</option><option value="4">紅階</option></select></label></div>
+     <div class="shadower-panel"><div class="shadower-main"><label class="shadower-check"><input type="checkbox" id="shadowerEnabled"><span><strong>暗影神偷掉寶加成</strong><small>勇者掠奪術・自己或隊友提供</small></span></label><label class="field shadower-level">技能等級<select id="shadowerLevel" aria-label="勇者掠奪術技能等級"><option value="1">Lv.1（+30%）</option><option value="2">Lv.2（+42%）</option><option value="3">Lv.3（+54%）</option><option value="4">Lv.4（+66%）</option><option value="5">Lv.5（+78%）</option><option value="6">Lv.6（+90%）</option><option value="7" selected>Lv.7（+100%）</option></select></label></div><p id="shadowerSummary" class="shadower-note" aria-live="polite">目前未啟用。</p></div><div class="qualitystrip" id="contextStrip"></div><div class="note">打怪：依難度、職系、品質及掉寶增益計算。其他掉寶倍率請勿重複計入勇者掠奪術。營地 BOSS 寶箱：獨立獎池，不受上述掉寶增益或原關卡難度影響。所有數值皆為客戶端理論機率，非伺服器實測。</div>
+    </details>
+    <div class="panel filter-panel">
+     <div class="filter-primary"><label class="field">此分類搜尋<input id="q" type="search" placeholder="名稱、屬性或說明…" autocomplete="off"></label><label class="field">部位／子類<select id="group"></select></label><label class="field">取得／資料狀態<select id="status"></select></label><label class="field">排序<select id="sort"></select></label></div>
+     <div class="filter-secondary">
+      <label class="field" id="loWrap">最低等級<input type="number" min="0" id="lo" placeholder="不限"></label><label class="field" id="hiWrap">最高等級<input type="number" min="0" id="hi" placeholder="不限"></label><label class="field" id="familyWrap">原始職系<select id="family"></select></label><label class="field" id="locWrap">出現關卡<select id="location"></select></label>
+      <label class="checklabel" id="availableWrap"><input type="checkbox" id="available">只看本關可掉落</label>
+      <label class="checklabel" id="chestWrap"><input type="checkbox" id="chestOnly">只看本關 BOSS 寶箱獎勵</label><label class="checklabel" id="archiveWrap"><input type="checkbox" id="archiveFilter">隱藏與時裝重複的原始裝備</label>
+      <button class="clear ghost" id="clear">清除篩選</button>
+     </div>
+    </div>
+    <div class="resultbar"><div class="resultcount" id="count" aria-live="polite"></div><div class="tools"><button id="gridView" aria-pressed="true">▦ 圖卡</button><button id="tableView" aria-pressed="false">≡ 列表</button><button id="export">匯出 CSV</button></div></div>
+    <div id="results"></div><div class="pages" id="pages"></div>
+    <div class="note" id="viewNote"></div>
+   </div>
+   <footer class="footer"><span>拓荒之地・非官方冒險圖鑑 · V4.2.1</span><span>資料快照 2026-12-05 · 原始圖示由你提供</span></footer>
+  </main>
+ </div>
+</div>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="dialog-top"><button class="ghost" id="detailBack" hidden>← 上一筆</button><span class="muted tiny" id="detailPath">資料詳情</span><button id="detailClose">關閉 ×</button></div><div id="detailHead" class="dialog-head"></div><div class="dialog-body" id="detailBody"></div></dialog>
+<dialog id="comparison" aria-labelledby="compareTitle"><div class="dialog-top"><h2 id="compareTitle">裝備比較</h2><button id="compareClose">關閉 ×</button></div><div class="dialog-body" id="compareBody"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="./data.js" defer></script><script src="./images.js" defer></script><script src="./app.js" defer></script></body></html>
